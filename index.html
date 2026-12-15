@@ -1,31 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab 1</title>
-
+    <title>Lab 1 - Vue.js</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-    <h1>Отправка данных</h1>
+    <div id="app" class="container">
+        <h1>Отправка данных</h1>
 
-    <input
-        type="text"
-        id="textInput"
-        placeholder="Введите текст"
-    >
+        <input
+            type="text"
+            v-model="text"
+            placeholder="Введите текст"
+        >
 
-    <button id="sendButton">
-        Отправить
-    </button>
+        <button @click="sendData">
+            Отправить
+        </button>
 
-    <p id="message"></p>
-</div>
+        <p id="message">{{ message }}</p>
+    </div>
 
-<script src="script.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

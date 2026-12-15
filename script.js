@@ -1,31 +1,47 @@
-const textInput = document.getElementById("textInput");
-const sendButton = document.getElementById("sendButton");
-const message = document.getElementById("message");
 
-sendButton.addEventListener("click", async () => {
-    const text = textInput.value;
+const { createApp } = Vue;
 
-    if (text.trim() === "") {
-        message.textContent = "Введите текст.";
-        return;
+createApp({
+    data() {
+        return {
+            text: "",
+            message: ""
+        };
+    },
+
+    methods: {
+        async sendData() {
+            if (this.text.trim() === "") {
+                this.message = "Введите текст.";
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:5000/save",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            text: this.text
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Ошибка сервера");
+                }
+
+                const data = await response.json();
+
+                this.message = data.message;
+
+            } catch (error) {
+                this.message = "Ошибка соединения с сервером.";
+                console.error(error);
+            }
+        }
     }
-
-    try {
-        const response = await fetch("http://127.0.0.1:5000/save", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                text: text
-            })
-        });
-
-        const data = await response.json();
-
-        message.textContent = data.message;
-    } catch (error) {
-        message.textContent = "Ошибка соединения с сервером.";
-        console.error(error);
-    }
-});
+}).mount("#app");
