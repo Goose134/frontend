@@ -34,3 +34,11 @@ button {
 #message {
     margin-top: 20px;
 }
+
+hr {
+    margin: 20px 0;
+}
+
+#resultInput {
+    margin-top: 15px;
+}

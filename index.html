@@ -4,25 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab 1 - Vue.js</title>
+    <title>Lab 1 - Vue.js 2.0</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div id="app" class="container">
-        <h1>Отправка данных</h1>
+        <h1>Работа с данными</h1>
 
         <input
             type="text"
+            id="textInput"
             v-model="text"
             placeholder="Введите текст"
         >
 
-        <button @click="sendData">
+        <button id="sendButton" @click="sendData">
             Отправить
         </button>
 
         <p id="message">{{ message }}</p>
+
+        <hr>
+
+        <button id="getButton" @click="getData">
+            Получить данные
+        </button>
+
+        <input
+            type="text"
+            id="resultInput"
+            :value="result"
+            placeholder="Здесь появится результат"
+            readonly
+        >
     </div>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>

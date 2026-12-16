@@ -5,7 +5,8 @@ createApp({
     data() {
         return {
             text: "",
-            message: ""
+            message: "",
+            result: ""
         };
     },
 
@@ -40,6 +41,26 @@ createApp({
 
             } catch (error) {
                 this.message = "Ошибка соединения с сервером.";
+                console.error(error);
+            }
+        },
+
+        async getData() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:5000/data"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Ошибка сервера");
+                }
+
+                const data = await response.json();
+
+                this.result = data.text;
+
+            } catch (error) {
+                this.result = "Ошибка соединения с сервером.";
                 console.error(error);
             }
         }
